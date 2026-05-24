@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Raleway:wght@400;600;700&display=swap');
+
+@import "tailwindcss";
+
+@layer utilities {
+  .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+  .font-raleway {
+    font-family: 'Raleway', sans-serif;
+  }
+}
+
+/* Arcana floating animation for selected pieces */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Mystical pulse for check */
+@keyframes mystical-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(192, 57, 43, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(192, 57, 43, 0.8), 0 0 40px rgba(192, 57, 43, 0.2); }
+}
+
+/* Base resets for mobile-first */
+html, body {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: #0D0B1A;
+  color: #F0E6FF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: rgba(123, 47, 190, 0.05); }
+::-webkit-scrollbar-thumb { background: rgba(201, 162, 39, 0.25); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201, 162, 39, 0.45); }
+
+/* Arcane corner decorations */
+.game-screen::before,
+.game-screen::after {
+  content: '◈';
+  position: fixed;
+  font-size: 12px;
+  color: rgba(201, 162, 39, 0.1);
+  pointer-events: none;
+  z-index: 0;
+}
+.game-screen::before { top: 8px; left: 8px; }
+.game-screen::after { bottom: 8px; right: 8px; }
